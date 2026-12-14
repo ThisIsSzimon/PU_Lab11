@@ -1,9 +1,17 @@
-import './App.css';
+import { useState } from "react";
+import "./App.css";
+import { AppHeader } from "./components/AppHeader";
+import { AppCalculator } from "./components/AppCalculator";
 
-export default function App() {
+function App() {
+  const [fontSize, setFontSize] = useState("16px");
+
   return (
-    <div>
-      Szablon aplikacji ReactJS
+    <div style={{ fontSize: fontSize }}>
+      <AppHeader onFontSizeChange={setFontSize} />
+      <AppCalculator />
     </div>
   );
 }
+
+export default App;
