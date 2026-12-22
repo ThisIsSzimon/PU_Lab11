@@ -1,9 +1,30 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+
+// odczytuje historię zapisaną w sessionStorage
+export function loadHistory() {
+  const saved = sessionStorage.getItem("history");
+  if (saved === null) {
+    return [];
+  }
+  return JSON.parse(saved);
+}
 
 // własny hook z logiką działań i historii obliczeń
 export function useKalkulator(a, b) {
-  const [result, setResult] = useState("");
-  const [history, setHistory] = useState([]);
+  const [history, setHistory] = useState(loadHistory);
+  // po odświeżeniu wynik pochodzi z najnowszego wpisu
+  const [result, setResult] = useState(() => {
+    const last = loadHistory().at(-1);
+    if (last) {
+      return last.result;
+    }
+    return "";
+  });
+
+  // zapis historii po każdej zmianie
+  useEffect(() => {
+    sessionStorage.setItem("history", JSON.stringify(history));
+  }, [history]);
 
   // zapisuje wynik i dodaje wpis do historii
   const saveResult = (operation, calcResult) => {
