@@ -1,16 +1,14 @@
-import { useState } from "react";
 import "./App.css";
 import { AppHeader } from "./components/AppHeader";
 import { AppCalculator } from "./components/AppCalculator";
+import { FontProvider } from "./components/FontProvider";
 
 function App() {
-  const [fontSize, setFontSize] = useState("16px");
-
   return (
-    <div style={{ fontSize: fontSize }}>
-      <AppHeader onFontSizeChange={setFontSize} />
+    <FontProvider>
+      <AppHeader />
       <AppCalculator />
-    </div>
+    </FontProvider>
   );
 }
 

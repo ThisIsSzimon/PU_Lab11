@@ -1,13 +1,14 @@
 import { useState, useEffect } from "react";
 import { AppActionButton } from "./AppActionButton";
 import { AppCalculationHistory } from "./AppCalculationHistory";
+import { useKalkulator } from "../hooks/useKalkulator";
 
 export function AppCalculator() {
   const [a, setA] = useState("");
   const [b, setB] = useState("");
-  const [result, setResult] = useState("");
   const [comparison, setComparison] = useState("");
-  const [history, setHistory] = useState([]);
+  const { result, history, add, subtract, multiply, divide, restore } =
+    useKalkulator(a, b);
 
   const isEmpty = a === "" || b === "";
 
@@ -23,44 +24,10 @@ export function AppCalculator() {
     }
   }, [a, b, isEmpty]);
 
-  const calculate = (operation) => {
-    if (isEmpty) return;
-
-    const numA = Number(a);
-    const numB = Number(b);
-    let calcResult;
-
-    if (operation === "+") {
-      calcResult = numA + numB;
-    }
-    if (operation === "-") {
-      calcResult = numA - numB;
-    }
-    if (operation === "*") {
-      calcResult = numA * numB;
-    }
-    if (operation === "/") {
-      if (numB === 0) {
-        setResult("Nie można dzielić przez 0");
-        return;
-      }
-      calcResult = numA / numB;
-    }
-
-    setResult(calcResult);
-    setHistory([
-      ...history,
-      { a, b, operation, result: calcResult, comparison },
-    ]);
-  };
-
   const restoreHistory = (index) => {
-    const item = history[index];
+    const item = restore(index);
     setA(item.a);
     setB(item.b);
-    setResult(item.result);
-    setComparison(item.comparison);
-    setHistory(history.slice(0, index + 1));
   };
 
   return (
@@ -84,22 +51,22 @@ export function AppCalculator() {
       <div>
         <AppActionButton
           label="+"
-          onClick={() => calculate("+")}
+          onClick={add}
           disabled={isEmpty}
         />
         <AppActionButton
           label="-"
-          onClick={() => calculate("-")}
+          onClick={subtract}
           disabled={isEmpty}
         />
         <AppActionButton
           label="*"
-          onClick={() => calculate("*")}
+          onClick={multiply}
           disabled={isEmpty}
         />
         <AppActionButton
           label="/"
-          onClick={() => calculate("/")}
+          onClick={divide}
           disabled={isEmpty}
         />
       </div>

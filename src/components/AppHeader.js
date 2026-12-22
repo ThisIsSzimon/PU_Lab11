@@ -1,5 +1,9 @@
-//
-export function AppHeader({ onFontSizeChange }) {
+import { useContext } from "react";
+import { FontContext } from "./FontProvider";
+
+export function AppHeader() {
+  const { setFontSize } = useContext(FontContext);
+
   return (
     <header>
       <div>Szymon Kotuła</div>
@@ -7,19 +11,19 @@ export function AppHeader({ onFontSizeChange }) {
         {/* trzy przyciski zmieniające rozmiar czcionki */}
         <button
           style={{ fontSize: "12px" }}
-          onClick={() => onFontSizeChange("12px")}
+          onClick={() => setFontSize("12px")}
         >
           A
         </button>
         <button
           style={{ fontSize: "16px" }}
-          onClick={() => onFontSizeChange("16px")}
+          onClick={() => setFontSize("16px")}
         >
           A
         </button>
         <button
           style={{ fontSize: "24px" }}
-          onClick={() => onFontSizeChange("24px")}
+          onClick={() => setFontSize("24px")}
         >
           A
         </button>
